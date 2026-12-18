@@ -2,6 +2,19 @@
 
 مهارة لـ Claude تكتب نصوص الواجهات العربية وتدقّقها بالفصحى واللهجة السعودية، وتنظّفها من «العرنجية»: التراكيب الإنجليزية المكتوبة بألفاظ عربية.
 
+## What is this?
+
+**saudi-ux-writer** is a Claude skill for writing and reviewing Arabic UI copy (buttons, error messages, notifications, empty states, headlines) in Modern Standard Arabic and the Saudi dialect.
+
+Most Arabic interfaces are translated from English, so they end up with Arabic words arranged in English sentence patterns. This is known as *Arangiya* (عرنجية, "Arabic on the surface, English underneath"). The skill detects these patterns and rewrites the copy the way a native Saudi UX writer would: short, clear, and written for the moment the user is in.
+
+**What it does:**
+- **Audits** existing copy in a before/after table, with the type of each issue and the reason for the fix.
+- **Rewrites** text into natural Arabic and fixes common grammar mistakes.
+- **Writes new copy** in a warm, local Saudi voice, or in formal Arabic for legal text and fees.
+- **Offers 2–3 options** when there is more than one good wording, explains each one, and recommends one.
+- **Never invents** features, numbers, or claims. When a fact is missing, it leaves a placeholder such as `[duration]`.
+
 ## ماذا تفعل؟
 
 - **تدقّق** نصوص الواجهة (أزرار، رسائل خطأ، إشعارات، شاشات فارغة) في جدول يبيّن النص قبل التصحيح وبعده، ونوع الملاحظة، وسببها.
@@ -10,16 +23,16 @@
 - **تعرض خيارين أو ثلاثة** حين تحتمل الكتابة أكثر من رأي، مع سبب كل خيار وتوصية واحدة.
 - **لا تخترع** ميزات أو أرقامًا لم تذكرها، وتضع مكانها علامة مثل [المدة].
 
-## أمثلة
+## قبل وبعد
 
-| قبل | بعد |
-|---|---|
-| تم الحفظ بنجاح | حُفظت التغييرات |
-| قم بتسجيل الدخول | سجّل الدخول |
-| عذرًا، حدث خطأ ما | تعذّر الحفظ. أعد المحاولة |
-| هل تحتاج إلى المساعدة؟ | تحتاج مساعدة؟ |
-| ادفعها مع مرور الوقت | قسّطها على شهور |
-| كن خائفًا عندما يكون الآخرون جشعين | خف إن طمع الناس |
+### إشعار يُقرأ في ثانية
+![إشعار: قبل وبعد](images/01-notification.png)
+
+### زر يقول ماذا سيحدث
+![زر الدفع: قبل وبعد](images/02-button.png)
+
+### تأكيد يذكر العاقبة
+![رسالة تأكيد: قبل وبعد](images/03-dialog.png)
 
 ## محتوى المهارة
 
@@ -37,7 +50,7 @@
 
 **في Claude Code:**
 ```bash
-git clone https://github.com/<حسابك>/saudi-ux-writer.git
+git clone https://github.com/aboalkeer/saudi-ux-writer.git
 cp -r saudi-ux-writer/saudi-ux-writer ~/.claude/skills/
 ```
 
@@ -47,6 +60,10 @@ cp -r saudi-ux-writer/saudi-ux-writer ~/.claude/skills/
 - «دقّق نصوص هذه الشاشة»
 - «اكتب عنوان هيرو لتطبيق توصيل بالسعودي»
 - «صغ رسالة خطأ لفشل الدفع»
+
+## المساهمة
+
+وجدت عرنجية لم تعالجها المهارة، أو نصًا كتبته بشكل أفضل؟ افتح Issue أو Pull Request، وأضف المثال صفًّا في الجدول المناسب بصيغة: القاعدة | قبل | بعد.
 
 ## المراجع
 
